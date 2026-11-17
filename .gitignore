@@ -1,0 +1,14 @@
+﻿# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Spring Boot / Maven
+target/
+*.jar
+*.war
+
+# Entorno e IDEs
+.vscode/
+.idea/
+.env
