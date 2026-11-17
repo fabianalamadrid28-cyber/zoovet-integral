@@ -1,0 +1,87 @@
+/* ==========================================================================
+   ZooVet Integral - Estilos Globales
+   Paleta: Verde Esmeralda (#00875A), Verde Menta (#F0FDF4), Azul Oscuro (#1E293B)
+   Tipografía: Plus Jakarta Sans / Poppins (sin serif)
+   ========================================================================== */
+
+:root {
+  --color-primary: #00875A;
+  --color-primary-hover: #006644;
+  --color-primary-dark: #004d34;
+  --color-mint-light: #F0FDF4;
+  --color-mint-soft: #DCFCE7;
+  --color-mint-border: #BBF7D0;
+  --color-dark: #1E293B;
+  --color-dark-muted: #334155;
+  --color-muted: #64748B;
+  --color-light-gray: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-subtle: #F1F5F9;
+  --color-white: #FFFFFF;
+  --color-gold: #F59E0B;
+
+  --radius-pill: 50px;
+  --radius-card: 16px;
+  --radius-sm: 8px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 12px 28px -4px rgba(0, 135, 90, 0.15);
+  --shadow-float: 0 -4px 24px rgba(0, 0, 0, 0.08);
+
+  --font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  color: var(--color-dark);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-dark);
+  font-family: var(--font-family);
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Scrollbar estética */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}

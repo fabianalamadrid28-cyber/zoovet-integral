@@ -1,0 +1,40 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+
+export const authGuard: CanActivateFn = (route, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (authService.isAuthenticated()) {
+    return true;
+  }
+
+  router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+  return false;
+};
+
+export const roleGuard = (rolesPermitidos: string[]): CanActivateFn => {
+  return (route, state) => {
+    const authService = inject(AuthService);
+    const router = inject(Router);
+
+    if (!authService.isAuthenticated()) {
+      router.navigate(['/login']);
+      return false;
+    }
+
+    const rolActual = authService.getRol();
+    if (rolActual && rolesPermitidos.includes(rolActual)) {
+      return true;
+    }
+
+    // Redirigir a su propio dashboard según su rol real
+    if (rolActual) {
+      authService.redirigirSegunRol(rolActual);
+    } else {
+      router.navigate(['/login']);
+    }
+    return false;
+  };
+};

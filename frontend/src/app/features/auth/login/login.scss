@@ -1,0 +1,726 @@
+/* ==========================================================================
+   ZooVet Integral - Login Único (Paleta Figma: Verde Bosque #163A2C, Crema #F9F8F6)
+   ========================================================================== */
+
+$color-forest: #163A2C;
+$color-emerald-deep: #1B4332;
+$color-emerald: #00875A;
+$color-emerald-hover: #006644;
+$color-mint-light: #F0FDF4;
+$color-mint-soft: #DCFCE7;
+$color-crema: #F9F8F6;
+$color-slate-dark: #1E293B;
+$color-slate-muted: #64748B;
+$color-border: #E2E8F0;
+$color-white: #FFFFFF;
+
+$radius-pill: 50px;
+$radius-card: 16px;
+$radius-input: 12px;
+
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: $color-crema;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  color: $color-slate-dark;
+}
+
+/* ==========================================================================
+   COLUMNA IZQUIERDA (50%): Verde Bosque con beneficios y logo
+   ========================================================================== */
+.login-left-panel {
+  position: relative;
+  width: 50%;
+  background: linear-gradient(135deg, $color-forest 0%, $color-emerald-deep 100%);
+  color: $color-white;
+  padding: 4rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+
+  .panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(0, 135, 90, 0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .panel-watermark {
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    color: rgba(255, 255, 255, 0.035);
+    pointer-events: none;
+
+    svg {
+      width: 420px;
+      height: 420px;
+    }
+  }
+
+  .panel-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+  }
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: $color-white;
+  margin-bottom: 2.5rem;
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4ADE80;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    .paw-icon {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+
+      .highlight {
+        color: #4ADE80;
+      }
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 500;
+    }
+  }
+}
+
+.hero-statement {
+  margin-bottom: 2.5rem;
+
+  .badge-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4ADE80;
+    background: rgba(74, 222, 128, 0.15);
+    padding: 0.35rem 0.85rem;
+    border-radius: $radius-pill;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+  }
+
+  .statement-title {
+    font-size: 2.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: $color-white;
+    margin-bottom: 1rem;
+  }
+
+  .statement-desc {
+    font-size: 1.02rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.6;
+    max-width: 460px;
+  }
+}
+
+.benefits-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-card;
+  padding: 1.75rem;
+  backdrop-filter: blur(10px);
+
+  .benefits-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $color-white;
+    margin-bottom: 1.1rem;
+  }
+
+  .benefits-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .check-box {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #4ADE80;
+        color: $color-forest;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .benefit-text {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+}
+
+.panel-footer {
+  padding-top: 2rem;
+  p {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA (50%): Formulario minimalista y limpio
+   ========================================================================== */
+.login-right-panel {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background-color: $color-crema;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.back-home-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: $color-slate-muted;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-emerald;
+  }
+}
+
+.form-header {
+  margin-bottom: 1.75rem;
+
+  .form-title {
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: $color-slate-dark;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.95rem;
+    color: $color-slate-muted;
+    margin: 0;
+  }
+}
+
+/* Acceso Rápido Demo */
+.demo-accounts-pill-box {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-card;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  .demo-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $color-forest;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .demo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    .demo-chip {
+      background: $color-crema;
+      border: 1px solid $color-border;
+      border-radius: $radius-pill;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      color: $color-slate-dark;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $color-forest;
+        color: $color-white;
+        border-color: $color-forest;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: $radius-input;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+
+  .alert-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &.alert-danger {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+  }
+
+  &.alert-success {
+    background: $color-mint-soft;
+    color: #14532D;
+    border: 1px solid #86EFAC;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: $color-slate-dark;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.82rem;
+      color: $color-emerald;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+
+      &:hover {
+        color: $color-forest;
+      }
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: $color-white;
+      border: 1.5px solid $color-border;
+      border-radius: $radius-input;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+      &:focus-within {
+        border-color: $color-emerald;
+        box-shadow: 0 0 0 3px rgba(0, 135, 90, 0.15);
+      }
+
+      &.error {
+        border-color: #EF4444;
+        background-color: #FEF2F2;
+      }
+
+      .field-icon {
+        position: absolute;
+        left: 1rem;
+        width: 18px;
+        height: 18px;
+        color: $color-slate-muted;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.85rem 1rem 0.85rem 2.85rem;
+        border: none;
+        background: transparent;
+        font-size: 0.95rem;
+        color: $color-slate-dark;
+        border-radius: $radius-input;
+
+        &:focus {
+          outline: none;
+        }
+
+        &::placeholder {
+          color: #94A3B8;
+        }
+      }
+
+      .toggle-pass-btn {
+        background: none;
+        border: none;
+        padding: 0 1rem;
+        color: $color-slate-muted;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        &:hover {
+          color: $color-slate-dark;
+        }
+      }
+    }
+
+    .error-text {
+      color: #DC2626;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+  }
+}
+
+.btn-login-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: $color-forest;
+  color: $color-white;
+  padding: 0.95rem 1.75rem;
+  border-radius: $radius-pill;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0.75rem;
+  box-shadow: 0 6px 18px rgba(22, 58, 44, 0.25);
+
+  .arrow-icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) {
+    background: $color-emerald-deep;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(22, 58, 44, 0.35);
+
+    .arrow-icon {
+      transform: translateX(4px);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: $color-white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.register-footer {
+  margin-top: 2rem;
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid $color-border;
+
+  .register-text {
+    font-size: 0.92rem;
+    color: $color-slate-muted;
+    margin-bottom: 0.35rem;
+
+    .register-btn-link {
+      background: none;
+      border: none;
+      color: $color-forest;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 0.92rem;
+
+      &:hover {
+        color: $color-emerald;
+      }
+    }
+  }
+
+  .auto-role-badge {
+    font-size: 0.75rem;
+    color: #059669;
+    font-weight: 600;
+  }
+}
+
+/* ==========================================================================
+   MODALES
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: $color-white;
+  border-radius: $radius-card;
+  width: 100%;
+  max-width: 580px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.25s ease;
+
+  &.mini {
+    max-width: 440px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+
+    .modal-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: $color-emerald;
+      background: $color-mint-soft;
+      padding: 0.25rem 0.65rem;
+      border-radius: $radius-pill;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: $color-slate-dark;
+      margin: 0 0 0.25rem;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: $color-slate-muted;
+      margin: 0;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: $color-slate-muted;
+      cursor: pointer;
+      padding: 0.25rem;
+
+      &:hover {
+        color: $color-slate-dark;
+      }
+    }
+  }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $color-slate-dark;
+      }
+
+      input {
+        padding: 0.75rem 1rem;
+        border: 1.5px solid $color-border;
+        border-radius: 10px;
+        font-size: 0.92rem;
+
+        &:focus {
+          outline: none;
+          border-color: $color-forest;
+        }
+      }
+
+      .error-text {
+        color: #DC2626;
+        font-size: 0.75rem;
+      }
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  }
+}
+
+.btn-primary-pill {
+  background: $color-forest;
+  color: $color-white;
+  padding: 0.75rem 1.75rem;
+  border-radius: $radius-pill;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $color-emerald-deep;
+  }
+
+  &.w-100 {
+    width: 100%;
+  }
+}
+
+.btn-cancel {
+  background: transparent;
+  color: $color-slate-muted;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-slate-dark;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+
+  .login-left-panel {
+    width: 100%;
+    padding: 3rem 2rem;
+  }
+
+  .login-right-panel {
+    width: 100%;
+    padding: 3rem 1.5rem;
+  }
+
+  .modal-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+

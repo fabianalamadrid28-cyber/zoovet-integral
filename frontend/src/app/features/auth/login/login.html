@@ -1,0 +1,327 @@
+<div class="login-wrapper">
+
+  <!-- ======================================================================
+       COLUMNA IZQUIERDA (50%): Fondo fotográfico oscuro en tonos verde bosque
+       ====================================================================== -->
+  <aside class="login-left-panel">
+    <div class="panel-overlay"></div>
+    <div class="panel-watermark">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <ellipse cx="6.5" cy="8.5" rx="2" ry="2.8" />
+        <ellipse cx="11.5" cy="5.8" rx="2" ry="2.8" />
+        <ellipse cx="17" cy="8" rx="2" ry="2.8" />
+        <path d="M12 11.5c-3.2 0-6 2.2-6 5.5 0 2.4 2 4.5 4.8 4.5 1.4 0 2.1-.5 2.7-.5.7 0 1.3.5 2.7.5 2.8 0 4.8-2.1 4.8-4.5 0-3.3-2.8-5.5-6-5.5z"/>
+      </svg>
+    </div>
+
+    <div class="panel-content">
+      <!-- Logo ZooVet Integral -->
+      <a routerLink="/" class="brand-link" title="Volver al inicio">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="paw-icon">
+            <ellipse cx="6.5" cy="8.5" rx="2" ry="2.8" />
+            <ellipse cx="11.5" cy="5.8" rx="2" ry="2.8" />
+            <ellipse cx="17" cy="8" rx="2" ry="2.8" />
+            <ellipse cx="20.5" cy="13" rx="1.8" ry="2.5" />
+            <path d="M12 11.5c-3.2 0-6 2.2-6 5.5 0 2.4 2 4.5 4.8 4.5 1.4 0 2.1-.5 2.7-.5.7 0 1.3.5 2.7.5 2.8 0 4.8-2.1 4.8-4.5 0-3.3-2.8-5.5-6-5.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ZooVet <span class="highlight">Integral</span></span>
+          <span class="brand-tag">Gestión Veterinaria y Zootécnica</span>
+        </div>
+      </a>
+
+      <!-- Título de impacto visual -->
+      <div class="hero-statement">
+        <span class="badge-pill">Sistema Centralizado</span>
+        <h1 class="statement-title">
+          El cuidado que tu mascota y producción merecen
+        </h1>
+        <p class="statement-desc">
+          Plataforma clínica hospitalaria y de ingeniería zootécnica para propietarios, personal médico y productores pecuarios.
+        </p>
+      </div>
+
+      <!-- Lista de beneficios con checks ✓ -->
+      <div class="benefits-card">
+        <h3 class="benefits-title">Tu plataforma integrada cuenta con:</h3>
+        <ul class="benefits-list">
+          @for (beneficio of beneficios; track beneficio) {
+            <li class="benefit-item">
+              <span class="check-box">✓</span>
+              <span class="benefit-text">{{ beneficio }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Pie del panel izquierdo -->
+      <div class="panel-footer">
+        <p>© 2026 ZooVet Integral. Red de Salud Animal del Perú.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       COLUMNA DERECHA (50%): Formulario limpio y minimalista
+       ====================================================================== -->
+  <main class="login-right-panel">
+    <div class="form-container">
+      
+      <!-- Botón volver al inicio -->
+      <a routerLink="/" class="back-home-link">
+        ← Volver a la página principal
+      </a>
+
+      <div class="form-header">
+        <h2 class="form-title">Bienvenido</h2>
+        <p class="form-subtitle">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <!-- Acceso Rápido / Credenciales Demo para pruebas de los 5 roles -->
+      <div class="demo-accounts-pill-box">
+        <span class="demo-label">⚡ Acceso Rápido Demo (1 Clic por Rol):</span>
+        <div class="demo-buttons">
+          @for (cta of cuentasDemo; track cta.email) {
+            <button
+              type="button"
+              class="demo-chip"
+              (click)="cargarCredencialesDemo(cta)"
+              [title]="cta.email"
+            >
+              <span>{{ cta.icon }}</span>
+              <strong>{{ cta.rol }}</strong>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Mensajes de feedback -->
+      @if (errorMensaje) {
+        <div class="alert alert-danger" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="alert-icon">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span>{{ errorMensaje }}</span>
+        </div>
+      }
+
+      @if (exitoMensaje) {
+        <div class="alert alert-success" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="alert-icon">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>{{ exitoMensaje }}</span>
+        </div>
+      }
+
+      <!-- Formulario Único (ÚNICAMENTE Correo y Contraseña, sin selector de rol) -->
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+
+        <!-- Campo 1: Correo electrónico -->
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <div class="input-wrapper" [class.error]="campoInvalido('email')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="field-icon">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="ejemplo@zoovet.pe"
+              autocomplete="email"
+            />
+          </div>
+          @if (campoInvalido('email')) {
+            <small class="error-text">Ingresa un correo electrónico válido.</small>
+          }
+        </div>
+
+        <!-- Campo 2: Contraseña -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="password">Contraseña</label>
+            <!-- Enlace "¿Olvidaste tu clave?" -->
+            <button
+              type="button"
+              class="forgot-link"
+              (click)="abrirOlvideClave()"
+            >
+              ¿Olvidaste tu clave?
+            </button>
+          </div>
+          <div class="input-wrapper" [class.error]="campoInvalido('password')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="field-icon">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input
+              id="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••••••"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-pass-btn"
+              (click)="togglePasswordVisibility()"
+              aria-label="Ver u ocultar contraseña"
+            >
+              @if (passwordVisible) {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              }
+            </button>
+          </div>
+          @if (campoInvalido('password')) {
+            <small class="error-text">La contraseña debe tener al menos 4 caracteres.</small>
+          }
+        </div>
+
+        <!-- Botón verde esmeralda "Iniciar sesión" -->
+        <button
+          type="submit"
+          class="btn-login-submit"
+          [disabled]="cargando"
+        >
+          @if (cargando) {
+            <span class="spinner"></span>
+            <span>Verificando credenciales...</span>
+          } @else {
+            <span>Iniciar sesión</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="arrow-icon">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          }
+        </button>
+      </form>
+
+      <!-- Enlace de registro para nuevos clientes -->
+      <div class="register-footer">
+        <p class="register-text">
+          ¿No tienes cuenta?
+          <button type="button" class="register-btn-link" (click)="abrirRegistro()">
+            Regístrate gratis
+          </button>
+        </p>
+        <span class="auto-role-badge">Se asignará tu perfil de Cliente automáticamente</span>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ========================================================================
+     MODAL DE REGISTRO PARA NUEVOS CLIENTES (ROLE_CLIENTE)
+     ======================================================================== -->
+@if (mostrarRegistroModal) {
+  <div class="modal-backdrop" (click)="cerrarRegistro()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Nuevo Propietario o Productor</span>
+          <h3 class="modal-title">Crea tu cuenta en ZooVet Integral</h3>
+          <p class="modal-desc">Podrás gestionar las mascotas, citas e historial médico de tus animales.</p>
+        </div>
+        <button type="button" class="modal-close-btn" (click)="cerrarRegistro()">✕</button>
+      </div>
+
+      @if (registroError) {
+        <div class="alert alert-danger">{{ registroError }}</div>
+      }
+      @if (registroExito) {
+        <div class="alert alert-success">{{ registroExito }}</div>
+      }
+
+      <form [formGroup]="registroForm" (ngSubmit)="onRegistrarCliente()" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombres *</label>
+            <input type="text" formControlName="nombre" placeholder="Ej. María" />
+            @if (campoInvalido('nombre', registroForm)) {
+              <small class="error-text">Nombre obligatorio.</small>
+            }
+          </div>
+          <div class="form-group">
+            <label>Apellidos *</label>
+            <input type="text" formControlName="apellido" placeholder="Ej. Fernández" />
+            @if (campoInvalido('apellido', registroForm)) {
+              <small class="error-text">Apellido obligatorio.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo Electrónico *</label>
+            <input type="email" formControlName="email" placeholder="maria@ejemplo.com" />
+            @if (campoInvalido('email', registroForm)) {
+              <small class="error-text">Correo válido obligatorio.</small>
+            }
+          </div>
+          <div class="form-group">
+            <label>Celular / WhatsApp (9 dígitos) *</label>
+            <input type="tel" formControlName="telefono" placeholder="987654321" />
+            @if (campoInvalido('telefono', registroForm)) {
+              <small class="error-text">9 dígitos requeridos.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña de acceso *</label>
+          <input type="password" formControlName="password" placeholder="Mínimo 6 caracteres" />
+          @if (campoInvalido('password', registroForm)) {
+            <small class="error-text">Mínimo 6 caracteres.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Dirección / Fundo (Opcional)</label>
+          <input type="text" formControlName="direccion" placeholder="Ej. Av. Primavera 1050, Surco" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" (click)="cerrarRegistro()">Cancelar</button>
+          <button type="submit" class="btn-primary-pill" [disabled]="cargando">
+            {{ cargando ? 'Creando cuenta...' : 'Confirmar Registro' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- ========================================================================
+     MODAL DE RECUPERACIÓN DE CONTRASEÑA
+     ======================================================================== -->
+@if (mostrarOlvideClaveModal) {
+  <div class="modal-backdrop" (click)="cerrarOlvideClave()">
+    <div class="modal-card mini" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">¿Olvidaste tu contraseña?</h3>
+        <button type="button" class="modal-close-btn" (click)="cerrarOlvideClave()">✕</button>
+      </div>
+      <p class="modal-desc">
+        Para restablecer tu acceso, comunícate con recepción al WhatsApp oficial <strong>+51 987 654 321</strong> o escribe a <strong>soporte&#64;zoovetintegral.pe</strong> con tu DNI y correo registrado.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-pill w-100" (click)="cerrarOlvideClave()">Entendido</button>
+      </div>
+    </div>
+  </div>
+}

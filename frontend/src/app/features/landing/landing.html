@@ -1,0 +1,98 @@
+<app-navbar></app-navbar>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="badge">Atención Veterinaria y Zootécnica 24 Horas</span>
+      <h1>Saludable desde la nariz hasta la cola, productivo en cada etapa</h1>
+      <p>Cuidado clínico especializado para mascotas y gestión zootécnica avanzada para producción animal en un solo lugar.</p>
+      <div class="hero-actions">
+        <a href="#agendar" class="btn-primary">Agendar Consulta o Visita</a>
+        <a href="#servicios" class="btn-secondary">Ver Especialidades</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>🚨 Emergencias 24/7</h3>
+      <ul>
+        <li>✔ Staff Veterinario y Zootecnista</li>
+        <li>✔ Laboratorio e Imágenes</li>
+        <li>✔ Visitas Técnicas a Campo</li>
+        <li>✔ Farmacia y Nutrición Animal</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section id="servicios" class="section">
+  <div class="container">
+    <h2 class="section-title">¿Qué podemos hacer hoy?</h2>
+    <p class="section-subtitle">Soluciones integrales en medicina veterinaria y zootecnia</p>
+
+    <div *ngIf="errorCargaServicios" class="alert error">
+      {{ errorCargaServicios }}
+    </div>
+
+    <div class="cards-grid">
+      <div class="service-card" *ngFor="let item of servicios">
+        <span class="tag" [class.zoo]="item.categoria === 'Zootecnia'">{{ item.categoria }}</span>
+        <div class="icon">{{ item.icono }}</div>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.descripcion }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agendar" class="section bg-light">
+  <div class="container form-container">
+    <div class="form-box">
+      <h2>Agenda tu consulta o visita técnica</h2>
+      <p>Completa el formulario y nuestro equipo se comunicará contigo.</p>
+
+      <form [formGroup]="citaForm" (ngSubmit)="onSubmitCita()">
+        <div class="form-group">
+          <label>Nombre completo / Productor *</label>
+          <input type="text" formControlName="nombreCliente" placeholder="Ej. Juan Pérez">
+          <small class="error-text" *ngIf="campoInvalido('nombreCliente')">
+            Ingresa un nombre válido (mínimo 3 caracteres).
+          </small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Teléfono / WhatsApp (9 dígitos) *</label>
+            <input type="text" formControlName="telefono" placeholder="Ej. 987654321">
+            <small class="error-text" *ngIf="campoInvalido('telefono')">
+              Ingresa un número celular válido de 9 dígitos.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Área de Atención *</label>
+            <select formControlName="tipoAtencion">
+              <option value="Clinica">Clínica Veterinaria (Mascotas)</option>
+              <option value="Zootecnia">Zootecnia (Granja / Producción)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Motivo de la consulta o visita *</label>
+          <textarea rows="3" formControlName="descripcion" placeholder="Describe brevemente el caso..."></textarea>
+          <small class="error-text" *ngIf="campoInvalido('descripcion')">
+            Describe el motivo (mínimo 10 caracteres).
+          </small>
+        </div>
+
+        <button type="submit" class="btn-primary w-100" [disabled]="enviando">
+          {{ enviando ? 'Enviando solicitud...' : 'Solicitar Atención' }}
+        </button>
+
+        <div *ngIf="mensajeExito" class="alert success">{{ mensajeExito }}</div>
+        <div *ngIf="mensajeError" class="alert error">{{ mensajeError }}</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
