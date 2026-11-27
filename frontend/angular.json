@@ -6,11 +6,40 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+<<<<<<< HEAD
     "frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
+=======
+    "zoovet-frontend": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:component": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:resolver": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
         }
       },
       "root": "",
@@ -22,20 +51,30 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+<<<<<<< HEAD
             "inlineStyleLanguage": "scss",
+=======
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public"
               }
             ],
+<<<<<<< HEAD
             "styles": ["src/styles.scss"]
+=======
+            "styles": [
+              "src/styles.css"
+            ]
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
+<<<<<<< HEAD
                   "maximumWarning": "1MB",
                   "maximumError": "2MB"
                 },
@@ -43,6 +82,15 @@
                   "type": "anyComponentStyle",
                   "maximumWarning": "40kB",
                   "maximumError": "60kB"
+=======
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
                 }
               ],
               "outputHashing": "all"
@@ -50,6 +98,7 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
+<<<<<<< HEAD
               "sourceMap": true,
               "fileReplacements": [
                 {
@@ -57,12 +106,16 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+=======
+              "sourceMap": true
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
             }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+<<<<<<< HEAD
           "configurations": {
             "production": {
               "buildTarget": "frontend:build:production"
@@ -75,6 +128,20 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+=======
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "zoovet-frontend:build:production"
+            },
+            "development": {
+              "buildTarget": "zoovet-frontend:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
         }
       }
     }

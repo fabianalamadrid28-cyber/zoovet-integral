@@ -3,6 +3,10 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+<<<<<<< HEAD
+=======
+    "strict": true,
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -17,15 +21,23 @@
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
+<<<<<<< HEAD
     "strictInputAccessModifiers": true
+=======
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
   },
   "files": [],
   "references": [
     {
       "path": "./tsconfig.app.json"
+<<<<<<< HEAD
     },
     {
       "path": "./tsconfig.spec.json"
+=======
+>>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
     }
   ]
 }
