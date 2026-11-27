@@ -1,15 +1,4 @@
-<<<<<<< HEAD
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
-import { routes } from './app.routes';
-
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient()
-=======
-import {
+﻿import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection
@@ -29,6 +18,6 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })
     ),
     provideHttpClient(withInterceptors([authInterceptor]))
->>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
+c1c957fbcd77a23197e7171809a7c3b7b77c6d97
   ]
 };

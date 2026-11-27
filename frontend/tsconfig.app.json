@@ -1,12 +1,7 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-<<<<<<< HEAD
-=======
     "outDir": "./out-tsc/app",
->>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
     "types": []
   },
   "include": [
