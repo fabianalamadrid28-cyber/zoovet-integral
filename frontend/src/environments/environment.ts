@@ -1,4 +1,4 @@
-export const environment = {
+﻿export const environment = {
   production: true,
-  apiUrl: 'https://railway.app'
+  apiUrl: 'https://zoovet-integral-production.up.railway.app/api'
 };
