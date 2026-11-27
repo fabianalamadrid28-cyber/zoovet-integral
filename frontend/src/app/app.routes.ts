@@ -1,45 +1,45 @@
 import { Routes } from '@angular/router';
-import { LandingComponent } from './features/landing/landing.component';
-import { Login } from './features/auth/login/login';
-import { authGuard, roleGuard } from './core/guards/auth-guard';
+import { LandingComponent } from './pages/landing/landing.component';
+import { Login } from './pages/login/login';
+import { authGuard, roleGuard } from './guards/auth-guard';
 
-// 1. MÓDULO CLIENTE
-import { ClienteLayoutComponent } from './features/cliente/cliente-layout.component';
-import { ClienteInicioComponent } from './features/cliente/inicio/cliente-inicio.component';
-import { ClienteMascotasComponent } from './features/cliente/mascotas/cliente-mascotas.component';
-import { ClienteCitasComponent } from './features/cliente/citas/cliente-citas.component';
-import { ClientePerfilComponent } from './features/cliente/perfil/cliente-perfil.component';
-import { ClienteZootecniaComponent } from './features/cliente/zootecnia/cliente-zootecnia.component';
+// 1. MÓDULO CLIENTE (Portal del Propietario)
+import { ClienteLayoutComponent } from './pages/cliente/cliente-layout.component';
+import { ClienteInicioComponent } from './pages/cliente/inicio/cliente-inicio.component';
+import { ClienteMascotasComponent } from './pages/cliente/mascotas/cliente-mascotas.component';
+import { ClienteCitasComponent } from './pages/cliente/citas/cliente-citas.component';
+import { ClientePerfilComponent } from './pages/cliente/perfil/cliente-perfil.component';
+import { ClienteZootecniaComponent } from './pages/cliente/zootecnia/cliente-zootecnia.component';
 
-// 2. MÓDULO RECEPCIÓN
-import { RecepcionLayoutComponent } from './features/recepcion/recepcion-layout.component';
-import { RecepcionResumenComponent } from './features/recepcion/resumen/recepcion-resumen.component';
-import { RecepcionAgendaComponent } from './features/recepcion/agenda/recepcion-agenda.component';
-import { RecepcionClientesComponent } from './features/recepcion/clientes/recepcion-clientes.component';
-import { RecepcionCajaComponent } from './features/recepcion/caja/recepcion-caja.component';
+// 2. MÓDULO RECEPCIÓN (Mesa de Entrada & Caja)
+import { RecepcionLayoutComponent } from './pages/recepcion/recepcion-layout.component';
+import { RecepcionResumenComponent } from './pages/recepcion/resumen/recepcion-resumen.component';
+import { RecepcionAgendaComponent } from './pages/recepcion/agenda/recepcion-agenda.component';
+import { RecepcionClientesComponent } from './pages/recepcion/clientes/recepcion-clientes.component';
+import { RecepcionCajaComponent } from './pages/recepcion/caja/recepcion-caja.component';
 
-// 3. MÓDULO VETERINARIO
-import { VeterinarioLayoutComponent } from './features/veterinario/veterinario-layout.component';
-import { VeterinarioJornadaComponent } from './features/veterinario/jornada/veterinario-jornada.component';
-import { VeterinarioPacientesComponent } from './features/veterinario/pacientes/veterinario-pacientes.component';
-import { VeterinarioHistoriasComponent } from './features/veterinario/historias/veterinario-historias.component';
-import { VeterinarioRecetasComponent } from './features/veterinario/recetas/veterinario-recetas.component';
+// 3. MÓDULO VETERINARIO (Área Médica & Quirúrgica)
+import { VeterinarioLayoutComponent } from './pages/veterinario/veterinario-layout.component';
+import { VeterinarioJornadaComponent } from './pages/veterinario/jornada/veterinario-jornada.component';
+import { VeterinarioPacientesComponent } from './pages/veterinario/pacientes/veterinario-pacientes.component';
+import { VeterinarioHistoriasComponent } from './pages/veterinario/historias/veterinario-historias.component';
+import { VeterinarioRecetasComponent } from './pages/veterinario/recetas/veterinario-recetas.component';
 
-// 4. MÓDULO ZOOTECNISTA
-import { ZootecnistaLayoutComponent } from './features/zootecnista/zootecnista-layout.component';
-import { ZootecnistaResumenComponent } from './features/zootecnista/resumen/zootecnista-resumen.component';
-import { ZootecnistaInventarioComponent } from './features/zootecnista/inventario/zootecnista-inventario.component';
-import { ZootecnistaNutricionComponent } from './features/zootecnista/nutricion/zootecnista-nutricion.component';
-import { ZootecnistaProduccionComponent } from './features/zootecnista/produccion/zootecnista-produccion.component';
+// 4. MÓDULO ZOOTECNISTA (Operaciones Pecuarias & Campo)
+import { ZootecnistaLayoutComponent } from './pages/zootecnista/zootecnista-layout.component';
+import { ZootecnistaResumenComponent } from './pages/zootecnista/resumen/zootecnista-resumen.component';
+import { ZootecnistaInventarioComponent } from './pages/zootecnista/inventario/zootecnista-inventario.component';
+import { ZootecnistaNutricionComponent } from './pages/zootecnista/nutricion/zootecnista-nutricion.component';
+import { ZootecnistaProduccionComponent } from './pages/zootecnista/produccion/zootecnista-produccion.component';
 
-// 5. MÓDULO ADMINISTRADOR
-import { AdminLayoutComponent } from './features/admin/admin-layout.component';
-import { AdminDashboardComponent } from './features/admin/dashboard/admin-dashboard.component';
-import { AdminCitasComponent } from './features/admin/citas/admin-citas.component';
-import { AdminServiciosComponent } from './features/admin/servicios/admin-servicios.component';
-import { AdminClientesComponent } from './features/admin/clientes/admin-clientes.component';
-import { AdminZootecniaComponent } from './features/admin/zootecnia/admin-zootecnia.component';
-import { AdminUsuariosComponent } from './features/admin/usuarios/admin-usuarios.component';
+// 5. MÓDULO ADMINISTRADOR (Dirección General & Auditoría)
+import { AdminLayoutComponent } from './pages/admin/admin-layout.component';
+import { AdminDashboardComponent } from './pages/admin/dashboard/admin-dashboard.component';
+import { AdminCitasComponent } from './pages/admin/citas/admin-citas.component';
+import { AdminServiciosComponent } from './pages/admin/servicios/admin-servicios.component';
+import { AdminClientesComponent } from './pages/admin/clientes/admin-clientes.component';
+import { AdminZootecniaComponent } from './pages/admin/zootecnia/admin-zootecnia.component';
+import { AdminUsuariosComponent } from './pages/admin/usuarios/admin-usuarios.component';
 
 export const routes: Routes = [
   // Landing Pública
