@@ -1,4 +1,4 @@
-﻿package com.zoovet.api.config;
+package com.zoovet.api.config;
 
 import com.zoovet.api.security.CustomUserDetailsService;
 import com.zoovet.api.security.JwtAuthenticationFilter;
