@@ -1,43 +1,24 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "compileOnSave": false,
   "compilerOptions": {
-<<<<<<< HEAD
-=======
     "strict": true,
->>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "esModuleInterop": true,
     "experimentalDecorators": true,
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "ES2022"
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
-<<<<<<< HEAD
-    "strictInputAccessModifiers": true
-=======
     "strictInputAccessModifiers": true,
     "strictTemplates": true
->>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
-  },
-  "files": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-<<<<<<< HEAD
-    },
-    {
-      "path": "./tsconfig.spec.json"
-=======
->>>>>>> c1c957fbcd77a23197e7171809a7c3b7b77c6d97
-    }
-  ]
+  }
 }
