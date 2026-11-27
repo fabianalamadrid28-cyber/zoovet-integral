@@ -18,6 +18,5 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })
     ),
     provideHttpClient(withInterceptors([authInterceptor]))
-c1c957fbcd77a23197e7171809a7c3b7b77c6d97
   ]
 };

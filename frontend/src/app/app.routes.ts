@@ -68,5 +68,4 @@ export const routes: Routes = [
     path: '**',
     redirectTo: ''
   }
-c1c957fbcd77a23197e7171809a7c3b7b77c6d97
 ];
