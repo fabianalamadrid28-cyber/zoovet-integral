@@ -4,13 +4,19 @@ import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
+    path: '',
+    pathMatch: 'full',
+    title: 'ZooVet · Clínica Veterinaria y Zootecnia',
+    loadComponent: () => import('./pages/landing/landing.component').then((m) => m.LandingComponent)
+  },
+  {
     path: 'login',
-    title: 'Iniciar sesiÃ³n Â· ZooVet',
+    title: 'Iniciar sesión · ZooVet',
     loadComponent: () => import('./pages/auth/auth.component').then((m) => m.AuthComponent)
   },
   {
     path: 'registro',
-    title: 'Crear cuenta Â· ZooVet',
+    title: 'Crear cuenta · ZooVet',
     loadComponent: () => import('./pages/auth/auth.component').then((m) => m.AuthComponent)
   },
   {
@@ -19,45 +25,40 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/layout.component').then((m) => m.LayoutComponent),
     children: [
       {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: 'dashboard'
-      },
-      {
         path: 'dashboard',
-        title: 'Panel general Â· ZooVet',
+        title: 'Panel general · ZooVet',
         loadComponent: () => import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent)
       },
       {
         path: 'mascotas',
-        title: 'Pacientes Â· ZooVet',
+        title: 'Pacientes · ZooVet',
         loadComponent: () => import('./pages/pets/pets.component').then((m) => m.PetsComponent)
       },
       {
         path: 'zootecnia',
-        title: 'Zootecnia Â· ZooVet',
+        title: 'Zootecnia · ZooVet',
         canActivate: [roleGuard],
         data: { roles: ['ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_ZOOTECNICO'], livestock: true },
         loadComponent: () => import('./pages/pets/pets.component').then((m) => m.PetsComponent)
       },
       {
         path: 'citas',
-        title: 'Citas Â· ZooVet',
+        title: 'Citas · ZooVet',
         loadComponent: () => import('./pages/appointments/appointments.component').then((m) => m.AppointmentsComponent)
       },
       {
         path: 'historial',
-        title: 'Historial clÃ­nico Â· ZooVet',
+        title: 'Historial clínico · ZooVet',
         loadComponent: () => import('./pages/medical-records/medical-records.component').then((m) => m.MedicalRecordsComponent)
       },
       {
         path: 'vacunas',
-        title: 'VacunaciÃ³n Â· ZooVet',
+        title: 'Vacunación · ZooVet',
         loadComponent: () => import('./pages/vaccines/vaccines.component').then((m) => m.VaccinesComponent)
       },
       {
         path: 'usuarios',
-        title: 'Usuarios Â· ZooVet',
+        title: 'Usuarios · ZooVet',
         canActivate: [roleGuard],
         data: { roles: ['ROLE_ADMIN'] },
         loadComponent: () => import('./pages/users/users.component').then((m) => m.UsersComponent)
